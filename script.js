@@ -242,8 +242,4 @@ contactForm.addEventListener('submit', (e) => {
     }, 1500);
 });
 
-// Download CV Dummy Action
-document.getElementById('download-cv').addEventListener('click', (e) => {
-    e.preventDefault();
-    alert("CV download functionality will be implemented when a real PDF is provided.");
-});
+
