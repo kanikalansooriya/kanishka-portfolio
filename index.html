@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanishka Kalansooriya | Personal Portfolio</title>
+    <meta name="description" content="Portfolio of Kanishka Kalansooriya, MIS Undergraduate and Frontend Developer.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <!-- Default to dark mode for premium look -->
+    
+    <!-- Background Elements -->
+    <div class="bg-blobs">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <header class="glass-header load-fade-down">
+        <nav class="navbar">
+            <a href="#" class="logo">Kanishka<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content load-fade-up delay-200">
+                <h4>Hello, I'm</h4>
+                <h1 class="gradient-text">Kanishka Kalansooriya</h1>
+                <h3 class="typing-container">I am a <span id="typing-text"></span><span class="cursor">&nbsp;</span></h3>
+                <p>I build modern web applications, responsive user interfaces, and data-driven solutions using JavaScript, React, Flutter, Firebase, and Power BI.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn primary-btn">View My Work</a>
+                    <a href="#" class="btn secondary-btn" id="download-cv">
+                        <i class="fa-solid fa-download"></i> Download CV
+                    </a>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/kanikalansooriya" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/kanishka-kalansooriya-a9bb14336" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="hero-image load-zoom-in delay-400">
+                <div class="glass-blob">
+                    <!-- Profile Image -->
+                    <img src="profile.png" alt="Kanishka Profile">
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Education Section -->
+        <section id="about" class="about section-padding">
+            <h2 class="section-title reveal fade-up">About <span>Me</span></h2>
+            <div class="about-container glass-card reveal zoom-in delay-100">
+                <div class="about-text">
+                    <h3>My Journey</h3>
+                    <p>I am an undergraduate student pursuing a Bachelor of Management Information Systems at NSBM Green University, Sri Lanka. I am passionate about frontend development, UI/UX design, mobile applications, and data analytics. I enjoy building responsive and user-friendly web applications while continuously improving my skills in modern technologies such as React, JavaScript, Flutter, Firebase, and Power BI.</p>
+                </div>
+                <div class="education">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Education & Experience</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>BSc in Management Information Systems</h4>
+                            <h5>NSBM Green University, Sri Lanka</h5>
+                            <p class="timeline-date">Expected Graduation: December 2027</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" style="margin-top: 1.5rem;">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>ICT Technician Intern</h4>
+                            <h5>Vocational Training Authority (VTA), Sri Lanka</h5>
+                            <p class="timeline-date">2022 – 2023</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" style="margin-top: 1.5rem;">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>NVQ Level 4 – ICT Technician</h4>
+                            <h5>Vocational Training Authority (VTA)</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills section-padding">
+            <h2 class="section-title reveal fade-up">My <span>Skills</span></h2>
+            <div class="skills-grid">
+                <!-- Frontend -->
+                <div class="skill-category glass-card reveal fade-up delay-100">
+                    <h3><i class="fa-solid fa-code"></i> Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                    </div>
+                </div>
+                <!-- Backend & DB -->
+                <div class="skill-category glass-card reveal fade-up delay-200">
+                    <h3><i class="fa-solid fa-server"></i> Backend & DB</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+                <!-- Tools & Others -->
+                <div class="skill-category glass-card reveal fade-up delay-300">
+                    <h3><i class="fa-solid fa-wrench"></i> Tools & Analytics</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">DAX</span>
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">System Analysis</span>
+                        <span class="skill-tag">MS Office</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects section-padding">
+            <h2 class="section-title reveal fade-up">Featured <span>Projects</span></h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card glass-card reveal fade-up delay-100">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="NextStep Mobile App">
+                        <div class="project-links">
+                            <a href="https://github.com/umayanganasheril/NextStep-Flutter" target="_blank" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/umayanganasheril/NextStep-Flutter" target="_blank" class="btn-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>NextStep Mobile App</h3>
+                        <p>Career guidance and internship placement mobile application for computing undergraduates. Developed profile module UI and integrated Firebase Storage.</p>
+                        <div class="tech-stack">
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                            <span>Firebase</span>
+                            <span>Firestore</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card glass-card reveal fade-up delay-200">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hospital Appointment System">
+                        <div class="project-links">
+                            <a href="https://github.com/OpenStag/project-18" target="_blank" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/OpenStag/project-18" target="_blank" class="btn-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Hospital Appointment System</h3>
+                        <p>Modern web-based hospital appointment booking system. Built the responsive booking form UI and doctor selection interface.</p>
+                        <div class="tech-stack">
+                            <span>React</span>
+                            <span>JavaScript</span>
+                            <span>Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card glass-card reveal fade-up delay-300">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Data Analytics Dashboards">
+                        <div class="project-links">
+                            <a href="https://github.com/kanikalansooriya/codealpha_tasks" target="_blank" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/kanikalansooriya/codealpha_tasks" target="_blank" class="btn-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Data Analytics Dashboards</h3>
+                        <p>Interactive analytics dashboards for Student Performance, Financial Analytics, and HR using Power BI and DAX modeling.</p>
+                        <div class="tech-stack">
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Data Modeling</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <h2 class="section-title reveal fade-up">Get in <span>Touch</span></h2>
+            <div class="contact-container glass-card reveal zoom-in delay-100">
+                <div class="contact-info">
+                    <h3>Let's Connect</h3>
+                    <p>I'm currently open to new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                    
+                    <div class="contact-methods">
+                        <div class="method">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>kanikalansooriya2288@gmail.com</span>
+                        </div>
+                        <div class="method">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+94 76 187 6201</span>
+                        </div>
+                        <div class="method">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Sri Lanka</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="contact-form" class="contact-form">
+                    <div class="input-group">
+                        <input type="text" id="name" required placeholder=" ">
+                        <label for="name">Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" required placeholder=" ">
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" required placeholder=" " rows="5"></textarea>
+                        <label for="message">Message</label>
+                    </div>
+                    <button type="submit" class="btn primary-btn submit-btn">
+                        Send Message <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <div id="form-status" class="form-status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer reveal fade-up">
+        <p>Building modern digital experiences with creativity and technology.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">&copy; 2026 Kanishka Kalansooriya. All rights reserved.</p>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
