@@ -362,3 +362,32 @@ function moveSlide(direction) {
     slider.style.transform = `translateX(-${currentSlide * 100}%)`;
 }
 
+// --- Custom Cursor ---
+const cursor = document.querySelector('.custom-cursor');
+
+document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+});
+
+// Add hover effect to interactive elements
+const hoverElements = document.querySelectorAll('a, button, .btn, .stat-card, .project-card, .skill-category, .education-card, .cert-slide, .slider-btn');
+
+hoverElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursor.classList.add('cursor-hover');
+    });
+    el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('cursor-hover');
+    });
+});
+
+// Add pressed effect
+document.addEventListener('mousedown', () => {
+    cursor.classList.add('cursor-pressed');
+});
+
+document.addEventListener('mouseup', () => {
+    cursor.classList.remove('cursor-pressed');
+});
+

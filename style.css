@@ -38,7 +38,7 @@ body {
     color: var(--text-main);
     line-height: 1.6;
     overflow-x: hidden;
-    cursor: auto;
+    cursor: none;
     transition: background-color 0.5s ease, color 0.5s ease;
 }
 
