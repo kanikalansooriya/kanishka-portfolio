@@ -94,11 +94,6 @@ function type() {
     setTimeout(type, delay);
 }
 
-// Start typing effect on load
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(type, newTextDelay + 250);
-});
-
 // --- Scroll Reveal Animations ---
 const revealElements = document.querySelectorAll('.reveal');
 
@@ -184,6 +179,41 @@ function animateParticles() {
 initParticles();
 animateParticles();
 
+// Scroll progress bar
+const progressFill = document.querySelector('.scroll-progress-fill');
+window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    if (progressFill) {
+        progressFill.style.width = `${progress}%`;
+    }
+});
+
+// Ripple click effect
+function createRipple(event) {
+    const button = event.currentTarget;
+    const circle = document.createElement('span');
+    const diameter = Math.max(button.clientWidth, button.clientHeight);
+    const radius = diameter / 2;
+    circle.style.width = circle.style.height = `${diameter}px`;
+    circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+    circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+    circle.classList.add('ripple');
+
+    const ripple = button.querySelector('.ripple');
+    if (ripple) ripple.remove();
+    button.appendChild(circle);
+
+    setTimeout(() => {
+        circle.remove();
+    }, 700);
+}
+
+document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', createRipple);
+});
+
 // Resize canvas on window resize
 window.addEventListener('resize', () => {
     canvas.width = window.innerWidth;
@@ -242,4 +272,73 @@ contactForm.addEventListener('submit', (e) => {
     }, 1500);
 });
 
+// --- Animated Stats Counters ---
+function animateStatsCounters() {
+    const counters = document.querySelectorAll('.about-stats-grid .stat-number');
+    const statsSection = document.querySelector('.about-stats-grid');
+    let animated = false;
+
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.dataset.target, 10) || 0;
+        let count = 0;
+        const step = Math.max(Math.ceil(target / 100), 1);
+
+        const tick = () => {
+            count += step;
+            counter.textContent = count >= target ? target : count;
+            if (count < target) {
+                setTimeout(tick, 20);
+            }
+        };
+
+        tick();
+    };
+
+    if (!statsSection || counters.length === 0) return;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !animated) {
+                animated = true;
+                counters.forEach(animateCounter);
+                obs.unobserve(statsSection);
+            }
+        });
+    }, { threshold: 0.35 });
+
+    observer.observe(statsSection);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(type, newTextDelay + 250);
+    animateStatsCounters();
+});
+
+function openCertificate(src) {
+    document.getElementById("certificateModal").style.display = "flex";
+    document.getElementById("certificateImg").src = src;
+}
+
+function closeCertificate() {
+    document.getElementById("certificateModal").style.display = "none";
+}
+
+let currentSlide = 0;
+
+function moveSlide(direction) {
+    const slider = document.getElementById("certSlider");
+    const slides = document.querySelectorAll(".cert-slide");
+
+    currentSlide += direction;
+
+    if (currentSlide < 0) {
+        currentSlide = slides.length - 1;
+    }
+
+    if (currentSlide >= slides.length) {
+        currentSlide = 0;
+    }
+
+    slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
 

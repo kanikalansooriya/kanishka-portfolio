@@ -20,6 +20,10 @@
 
 <body class="dark-mode"> <!-- Default to dark mode for premium look -->
 
+    <div class="scroll-progress-bar" aria-hidden="true">
+        <div class="scroll-progress-fill"></div>
+    </div>
+
     <!-- Background Elements -->
     <div class="bg-blobs">
         <div class="bg-blob blob-1"></div>
@@ -35,6 +39,7 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -97,38 +102,150 @@
                         applications, and data analytics. I enjoy building responsive and user-friendly web applications
                         while continuously improving my skills in modern technologies such as React, JavaScript,
                         Flutter, Firebase, and Power BI.</p>
+                    <p>My focus is on clean, accessible design, efficient cross-platform development, and building
+                        data-driven experiences that solve real problems for users and teams.</p>
                 </div>
-                <div class="education">
-                    <h3><i class="fa-solid fa-graduation-cap"></i> Education & Experience</h3>
 
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h4>BSc in Management Information Systems</h4>
-                            <h5>NSBM Green University, Sri Lanka</h5>
-                            <p class="timeline-date">Expected Graduation: December 2027</p>
+                <!-- Stats Counter Grid -->
+                <div class="about-stats-grid reveal fade-up delay-200">
+                    <a href="#projects" class="stat-card glass-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-rocket"></i>
                         </div>
-                    </div>
+                        <div class="stat-body">
+                            <h2 class="stat-number" data-target="4">0</h2>
+                            <p class="stat-label">Projects</p>
+                            
+                        </div>
+                    </a>
 
-                    <div class="timeline-item" style="margin-top: 1.5rem;">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h4>ICT Technician Intern</h4>
-                            <h5>Vocational Training Authority (VTA), Sri Lanka</h5>
-                            <p class="timeline-date">2022 – 2023</p>
+                    <a href="#skills" class="stat-card glass-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-code"></i>
                         </div>
-                    </div>
+                        <div class="stat-body">
+                            <h2 class="stat-number" data-target="16">0</h2>
+                            <p class="stat-label">Skills</p>
+                            
+                        </div>
+                    </a>
 
-                    <div class="timeline-item" style="margin-top: 1.5rem;">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h4>NVQ Level 4 – ICT Technician</h4>
-                            <h5>Vocational Training Authority (VTA)</h5>
+                    <a href="#education" class="stat-card glass-card">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-certificate"></i>
                         </div>
-                    </div>
+                        <div class="stat-body">
+                            <h2 class="stat-number" data-target="3">0</h2>
+                            <p class="stat-label">Certifications</p>
+                            
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
+
+        <section id="education" class="education-section section-padding">
+            <div class="stats-header">
+                <h2 class="section-title reveal fade-up">Education & <span>Experience</span></h2>
+                <p class="stats-subtitle reveal fade-up delay-100">A premium timeline of my academic and professional milestones</p>
+            </div>
+            <div class="education-grid reveal fade-up delay-200">
+                <div class="education-card glass-card reveal zoom-in delay-100">
+                    <div class="education-head">
+                        <span class="education-badge"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <div>
+                            <h4>BSc in Management Information Systems</h4>
+                            <h5>NSBM Green University</h5>
+                        </div>
+                    </div>
+                    <p>Focused on emerging technologies, user-centered design, and developing modern digital products.</p>
+                    <p class="education-date">Expected Graduation: 2027</p>
+                </div>
+
+                <div class="education-card glass-card reveal zoom-in delay-200">
+                    <div class="education-head">
+                        <span class="education-badge"><i class="fa-solid fa-briefcase"></i></span>
+                        <div>
+                            <h4>ICT Technician Intern</h4>
+                            <h5>Vocational Training Authority (VTA)</h5>
+                        </div>
+                    </div>
+                    <p>Gained hands-on experience with technical support, system maintenance, and customer-facing workflows.</p>
+                    <p class="education-date">2022 - 2023</p>
+                </div>
+
+                <div class="education-card glass-card reveal zoom-in delay-300">
+                    <div class="education-head">
+                        <span class="education-badge"><i class="fa-solid fa-certificate"></i></span>
+                        <div>
+                            <h4>NVQ Level 4 – ICT Technician</h4>
+                            <h5>Vocational Training Authority</h5>
+                        </div>
+                    </div>
+                    <p>Completed professional certification with a focus on ICT systems, network support, and technical troubleshooting.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Certificates Section -->
+<section id="certificates" class="certificates section-padding">
+
+    <h2 class="section-title reveal fade-up">My <span>Certificates</span></h2>
+
+    <div class="cert-slider-wrapper glass-card">
+
+        <!-- Left Arrow -->
+        <button class="slider-btn left" onclick="moveSlide(-1)">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Slider -->
+        <div class="cert-slider" id="certSlider">
+
+            <!-- Slide 1 -->
+            <div class="cert-slide">
+                <img src="assets/cv/certificate1.png" alt="">
+                <h3>Data Analytics: Foundations</h3>
+                <p>LinkedIn</p>
+
+                <div class="certificate-actions">
+                    <button onclick="openCertificate('assets/cv/certificate1.png')" class="view-btn">View</button>
+                    <a href="assets/cv/certificate1.png" download class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="cert-slide">
+                <img src="assets/cv/certificate2.png" alt="">
+                <h3>Data Analytics</h3>
+                <p>Simplilearn</p>
+
+                <div class="certificate-actions">
+                    <button onclick="openCertificate('assets/cv/certificate2.png')" class="view-btn">View</button>
+                    <a href="assets/cv/certificate2.png" download class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="cert-slide">
+                <img src="assets/cv/certificate3.png" alt="">
+                <h3>Introduction to SQL</h3>
+                <p>Simplilearn</p>
+
+                <div class="certificate-actions">
+                    <button onclick="openCertificate('assets/cv/certificate3.png')" class="view-btn">View</button>
+                    <a href="assets/cv/certificate3.png" download class="download-btn">Download</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Arrow -->
+        <button class="slider-btn right" onclick="moveSlide(1)">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </div>
+</section>
 
         <!-- Skills Section -->
         <section id="skills" class="skills section-padding">
@@ -249,6 +366,31 @@
                     </div>
                 </div>
 
+                <!-- Project 4 -->
+                <div class="project-card glass-card reveal fade-up delay-400">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="HRM System">
+                        <div class="project-links">
+                            <a href="https://github.com/kanikalansooriya/hrm-system" target="_blank" class="btn-icon"><i
+                                    class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/kanikalansooriya/hrm-system" target="_blank" class="btn-icon"><i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>HRM System</h3>
+                        <p>Full-stack Human Resource Management System with dashboard analytics. Built employee
+                            management modules, CRUD operations, and an interactive Chart.js dashboard.</p>
+                        <div class="tech-stack">
+                            <span>Java</span>
+                            <span>JSP & Servlets</span>
+                            <span>MySQL</span>
+                            <span>Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -277,7 +419,9 @@
                     </div>
                 </div>
 
-                <form id="contact-form" class="contact-form">
+
+                <form id="contact-form" action="https://formspree.io/f/xrejjljd" method="POST" class="contact-form">
+
                     <div class="input-group">
                         <input type="text" id="name" required placeholder=" ">
                         <label for="name">Name</label>
@@ -304,6 +448,16 @@
         <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">&copy; 2026 Kanishka Kalansooriya.
             All rights reserved.</p>
     </footer>
+
+    <div class="custom-cursor" aria-hidden="true">
+        <span class="cursor-dot"></span>
+        <span class="cursor-ring"></span>
+    </div>
+
+    <!-- Certificate Modal -->
+<div id="certificateModal" class="certificate-modal" onclick="closeCertificate()">
+    <img id="certificateImg" src="" alt="Certificate Preview">
+</div>
 
     <!-- Custom JS -->
     <script src="script.js"></script>
