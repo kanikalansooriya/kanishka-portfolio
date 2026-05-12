@@ -227,7 +227,7 @@ themeToggle.addEventListener('click', () => {
     initParticles();
 });
 
-// --- Contact Form Validation & Submit (Dummy) ---
+// --- Contact Form Validation & Submit (Formspree Integration) ---
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 
@@ -252,24 +252,44 @@ contactForm.addEventListener('submit', (e) => {
         return;
     }
     
-    // Simulate form submission
+    // Show sending state
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn.innerHTML;
     submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
     submitBtn.disabled = true;
+    formStatus.textContent = '';
     
-    setTimeout(() => {
-        formStatus.textContent = "Message sent successfully! I will get back to you soon.";
-        formStatus.className = "form-status success";
-        contactForm.reset();
+    // Submit to Formspree
+    fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: {
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            formStatus.textContent = "Message sent successfully! I will get back to you soon.";
+            formStatus.className = "form-status success";
+            contactForm.reset();
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                formStatus.style.display = 'none';
+            }, 5000);
+        } else {
+            throw new Error('Network response was not ok');
+        }
+    })
+    .catch(error => {
+        formStatus.textContent = "Error sending message. Please try again.";
+        formStatus.className = "form-status error";
         submitBtn.innerHTML = originalBtnText;
         submitBtn.disabled = false;
-        
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-            formStatus.style.display = 'none';
-        }, 5000);
-    }, 1500);
+        console.error('Form submission error:', error);
+    });
 });
 
 // --- Animated Stats Counters ---
